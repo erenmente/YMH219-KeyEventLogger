@@ -12,6 +12,9 @@ public partial class MainForm : Form
     private readonly KeyEventRecorder _recorder = new();
     private readonly LogFileService _logFileService = new();
 
+    /// <summary>İstatistik panelinde gösterilecek en sık tuş sayısı.</summary>
+    private const int MostUsedKeyCount = 5;
+
     public MainForm()
     {
         InitializeComponent();
@@ -24,6 +27,7 @@ public partial class MainForm : Form
         AttachPreviewKeyDownHandler(this);
 
         UpdateRecordingStatus();
+        UpdateStatistics();
     }
 
     #region Klavye olayları
@@ -87,6 +91,7 @@ public partial class MainForm : Form
         lstLog.Items.Add(entry);
         lstLog.TopIndex = lstLog.Items.Count - 1; // listeyi en son kayda kaydır
         tsslEntryCount.Text = $"Kayıt sayısı: {_recorder.Count}";
+        UpdateStatistics();
     }
 
     private void Recorder_RecordingStateChanged(object? sender, EventArgs e)
@@ -134,6 +139,7 @@ public partial class MainForm : Form
         lstLog.Items.Clear();
         tsslEntryCount.Text = "Kayıt sayısı: 0";
         tsslMessage.Text = "Kayıtlar temizlendi.";
+        UpdateStatistics();
     }
 
     private void btnSave_Click(object? sender, EventArgs e)
@@ -181,6 +187,23 @@ public partial class MainForm : Form
     }
 
     #endregion
+
+    /// <summary>Toplam tuş basımını ve en sık kullanılan tuşları yeniden hesaplayıp gösterir.</summary>
+    private void UpdateStatistics()
+    {
+        lblTotalKeys.Text = $"Toplam tuş basımı: {KeyStatistics.CountKeyPresses(_recorder.Entries)}";
+
+        lstMostUsed.BeginUpdate();
+        lstMostUsed.Items.Clear();
+
+        List<KeyUsage> mostUsed = KeyStatistics.GetMostUsedKeys(_recorder.Entries, MostUsedKeyCount);
+        for (int i = 0; i < mostUsed.Count; i++)
+        {
+            lstMostUsed.Items.Add($"{i + 1}. {mostUsed[i].KeyName,-12} {mostUsed[i].Count,4} kez");
+        }
+
+        lstMostUsed.EndUpdate();
+    }
 
     /// <summary>Butonları, renkli göstergeyi ve pencere başlığını kayıt durumuna göre günceller.</summary>
     private void UpdateRecordingStatus()
