@@ -76,6 +76,7 @@ partial class MainForm
         this.btnStart.TabIndex = 0;
         this.btnStart.Text = "▶ Başlat";
         this.btnStart.UseVisualStyleBackColor = true;
+        this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
         //
         // btnStop
         //
@@ -85,6 +86,7 @@ partial class MainForm
         this.btnStop.TabIndex = 1;
         this.btnStop.Text = "■ Durdur";
         this.btnStop.UseVisualStyleBackColor = true;
+        this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
         //
         // btnClear
         //
@@ -94,6 +96,7 @@ partial class MainForm
         this.btnClear.TabIndex = 2;
         this.btnClear.Text = "Temizle";
         this.btnClear.UseVisualStyleBackColor = true;
+        this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
         //
         // btnSave
         //
@@ -240,10 +243,13 @@ partial class MainForm
         this.Controls.Add(this.lstLog);
         this.Controls.Add(this.grpStats);
         this.Controls.Add(this.statusStrip);
+        this.KeyPreview = true;
         this.MinimumSize = new System.Drawing.Size(760, 480);
         this.Name = "MainForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         this.Text = "Key Event Logger (Eğitsel)";
+        this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MainForm_KeyDown);
+        this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.MainForm_KeyUp);
         this.grpControls.ResumeLayout(false);
         this.grpControls.PerformLayout();
         this.grpStats.ResumeLayout(false);
