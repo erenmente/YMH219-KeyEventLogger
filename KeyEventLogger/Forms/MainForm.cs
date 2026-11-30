@@ -84,6 +84,32 @@ public partial class MainForm : Form
 
     #endregion
 
+    #region Pencere odak olayları
+
+    /// <summary>
+    /// Pencere arka plana geçtiğinde tuşlar artık bu uygulamaya gelmez (global hook yoktur).
+    /// Kullanıcıyı bu konuda açıkça uyarırız.
+    /// </summary>
+    private void MainForm_Deactivate(object? sender, EventArgs e)
+    {
+        if (!_recorder.IsRecording)
+        {
+            return;
+        }
+
+        pnlStatusLight.BackColor = Color.Orange;
+        lblStatus.ForeColor = Color.DarkOrange;
+        lblStatus.Text = "⏸ Pencere aktif değil";
+        tsslMessage.Text = "Pencere arka planda: tuşlar yakalanmıyor.";
+    }
+
+    private void MainForm_Activated(object? sender, EventArgs e)
+    {
+        UpdateRecordingStatus();
+    }
+
+    #endregion
+
     #region Recorder olayları
 
     private void Recorder_EntryAdded(object? sender, KeyLogEntry entry)

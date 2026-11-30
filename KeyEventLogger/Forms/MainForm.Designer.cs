@@ -251,6 +251,8 @@ partial class MainForm
         this.Text = "Key Event Logger (Eğitsel)";
         this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MainForm_KeyDown);
         this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.MainForm_KeyUp);
+        this.Activated += new System.EventHandler(this.MainForm_Activated);
+        this.Deactivate += new System.EventHandler(this.MainForm_Deactivate);
         this.grpControls.ResumeLayout(false);
         this.grpControls.PerformLayout();
         this.grpStats.ResumeLayout(false);
