@@ -91,6 +91,6 @@ Dosya işlemleri `LogFileService`, istatistik hesapları `KeyStatistics` sınıf
 
 ## Öğrenci Bilgileri
 
-- **Ad Soyad:** _[AD SOYAD]_
-- **Öğrenci No:** _[ÖĞRENCİ NO]_
+- **Ad Soyad:** Muhammet Eren Mente
+- **Öğrenci No:** 250542026
 - **Ders:** Nesne Tabanlı Programlama (YMH 219)
