@@ -10,6 +10,7 @@ namespace KeyEventLogger.Forms;
 public partial class MainForm : Form
 {
     private readonly KeyEventRecorder _recorder = new();
+    private readonly LogFileService _logFileService = new();
 
     public MainForm()
     {
@@ -133,6 +134,50 @@ public partial class MainForm : Form
         lstLog.Items.Clear();
         tsslEntryCount.Text = "Kayıt sayısı: 0";
         tsslMessage.Text = "Kayıtlar temizlendi.";
+    }
+
+    private void btnSave_Click(object? sender, EventArgs e)
+    {
+        if (_recorder.Count == 0)
+        {
+            MessageBox.Show("Kaydedilecek kayıt yok. Önce kayıt başlatıp birkaç tuşa basın.",
+                "Kaydet", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Kayıtları .txt dosyasına kaydet",
+            Filter = "Metin dosyası (*.txt)|*.txt",
+            FileName = _logFileService.CreateDefaultFileName()
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            _logFileService.Save(dialog.FileName, _recorder.Entries);
+            tsslMessage.Text = $"Kaydedildi: {Path.GetFileName(dialog.FileName)}";
+            MessageBox.Show($"{_recorder.Count} kayıt dosyaya yazıldı:\n{dialog.FileName}",
+                "Kaydedildi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            ShowSaveError("Bu konuma yazma izniniz yok. Lütfen farklı bir klasör seçin.");
+        }
+        catch (IOException ex)
+        {
+            ShowSaveError($"Dosya yazılamadı (dosya başka bir programda açık olabilir).\n\nAyrıntı: {ex.Message}");
+        }
+    }
+
+    private void ShowSaveError(string message)
+    {
+        tsslMessage.Text = "Kaydetme başarısız.";
+        MessageBox.Show(message, "Kaydetme Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
     #endregion

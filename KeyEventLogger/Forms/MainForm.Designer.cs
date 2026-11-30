@@ -106,6 +106,7 @@ partial class MainForm
         this.btnSave.TabIndex = 3;
         this.btnSave.Text = "Kaydet (.txt)";
         this.btnSave.UseVisualStyleBackColor = true;
+        this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
         //
         // chkIncludeKeyUp
         //
